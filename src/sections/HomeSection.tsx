@@ -111,6 +111,120 @@ function KineticAlignmentModule() {
   );
 }
 
+const dailyPreventionChecks = [
+  {
+    id: 'starting-fitness',
+    label: 'Starting fitness / walking after 30',
+    checklist: [
+      { title: 'Sleeve Window', detail: 'If you use a sleeve, try it for a longer walk and remove it if it feels uncomfortable.' },
+      { title: '3-Minute Gentle Warm-Up', detail: 'Start with easy marching, ankle circles, and a few comfortable knee bends before walking.' },
+      { title: 'Daily Anti-Inflammatory Habit', detail: 'Add a colorful fruit or vegetable to one meal and drink water regularly.' },
+    ],
+  },
+  {
+    id: 'stiffness',
+    label: 'Knee stiffness on stairs or mornings',
+    checklist: [
+      { title: 'Sleeve Window', detail: 'If comfortable, use a sleeve during stair-heavy parts of your day; check that it is not too tight.' },
+      { title: '3-Minute Gentle Warm-Up', detail: 'Before stairs, gently march in place and move your ankles and knees through a comfortable range.' },
+      { title: 'Daily Anti-Inflammatory Habit', detail: 'Choose a whole-food snack such as berries, nuts, or vegetables and keep water nearby.' },
+    ],
+  },
+  {
+    id: 'sleeve',
+    label: 'Using a knee sleeve (fit & timing check)',
+    checklist: [
+      { title: 'Sleeve Window', detail: 'Wear it for the activity when you want support; check for smooth fit and remove it if you notice discomfort.' },
+      { title: '3-Minute Gentle Warm-Up', detail: 'With or without a sleeve, ease in with gentle marching and pain-free knee bends before activity.' },
+      { title: 'Daily Anti-Inflammatory Habit', detail: 'Pair your routine with a simple whole-food choice, such as leafy greens or fruit.' },
+    ],
+  },
+  {
+    id: 'diet',
+    label: 'Anti-inflammatory diet & drink check',
+    checklist: [
+      { title: 'Sleeve Window', detail: 'If you use a sleeve, reserve it for activities when it feels supportive and comfortable.' },
+      { title: '3-Minute Gentle Warm-Up', detail: 'Take a short movement break with easy marching and gentle, comfortable knee bends.' },
+      { title: 'Daily Anti-Inflammatory Habit', detail: 'Choose water or unsweetened tea and include a colorful fruit or vegetable today.' },
+    ],
+  },
+];
+
+function DailyPreventionCheck() {
+  const [selectedId, setSelectedId] = React.useState<string | null>(null);
+  const selectedCheck = dailyPreventionChecks.find((check) => check.id === selectedId);
+
+  return (
+    <section
+      aria-labelledby="daily-prevention-check-title"
+      className="w-full rounded-2xl border border-emerald-500/30 bg-slate-900/70 p-5 shadow-sm sm:p-6"
+    >
+      <h2 id="daily-prevention-check-title" className="text-xl font-black tracking-tight text-slate-100">
+        20-Second Daily Knee Prevention Check
+      </h2>
+      <p className="mt-2 text-sm leading-6 font-medium text-slate-300">
+        Select what fits you best today for an instant, non-medical prevention plan:
+      </p>
+
+      <div className="mt-4 flex flex-wrap gap-2.5">
+        {dailyPreventionChecks.map((check) => {
+          const isSelected = selectedId === check.id;
+
+          return (
+            <button
+              key={check.id}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => setSelectedId(check.id)}
+              className={`rounded-full border px-4 py-2.5 text-left text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300 ${
+                isSelected
+                  ? 'border-emerald-400 bg-emerald-500 text-slate-950'
+                  : 'border-slate-700 bg-slate-800/80 text-slate-100 hover:border-emerald-400/70 hover:bg-slate-800'
+              }`}
+            >
+              {check.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {selectedCheck && (
+        <div
+          aria-live="polite"
+          className="mt-5 rounded-xl border border-slate-700 bg-slate-950/60 p-4 sm:p-5"
+        >
+          <h3 className="text-base font-extrabold text-slate-100">Your everyday checklist</h3>
+          <ol className="mt-3 space-y-3">
+            {selectedCheck.checklist.map((item) => (
+              <li key={item.title} className="text-sm leading-5 text-slate-300">
+                <span className="font-bold text-emerald-200">{item.title}: </span>
+                {item.detail}
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 text-xs leading-5 text-slate-400">
+            This is general wellness information, not medical advice or a diagnosis. Stop any activity that causes discomfort and consult a qualified health professional with concerns.
+          </p>
+          <div className="mt-5 flex flex-col gap-3">
+            <Link
+              to="/help"
+              className="w-full rounded-full bg-emerald-500 px-5 py-3.5 text-center text-sm font-black text-slate-950 shadow transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200 active:scale-[0.98]"
+            >
+              Ask Our Free AI Knee Prevention Coach →
+            </Link>
+            <Link
+              to="/diet"
+              className="w-full rounded-full border border-emerald-400/50 bg-emerald-950/40 px-5 py-3 text-center text-sm font-bold text-emerald-100 transition hover:bg-emerald-900/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200 active:scale-[0.98]"
+            >
+              Scan a Food or Drink →
+            </Link>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export const HomeSection: React.FC<HomeSectionProps> = ({ setActiveSection, activeBox, setActiveBox }) => {
   const [dietScanRequest, setDietScanRequest] = React.useState(0);
 
@@ -174,7 +288,8 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ setActiveSection, acti
 
   return (
     <div className="w-full max-w-2xl mx-auto px-4 py-8 flex flex-col gap-8 font-sans antialiased text-slate-100">
-      
+      <DailyPreventionCheck />
+
       {/* 1. PSYCHOLOGICAL SENIOR RELATION CARD */}
       <div className="w-full rounded-[2rem] border border-slate-800/80 bg-slate-900/60 p-6 shadow-sm flex flex-col gap-4 relative min-h-fit pb-6 overflow-visible">
         <div>
