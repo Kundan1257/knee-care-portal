@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { DietaryDefenseModule, ThermalInfusionsModule } from './DietSection.js';
 import { ExerciseLifestyleModule, RelaxationLifestyleModule } from './ExerciseSection.js';
+import { supabase } from '../lib/supabaseClient.js';
 
 interface PreventativeStabilityProtocolProps {
   movementIntensityScore: number;
@@ -225,6 +226,107 @@ function DailyPreventionCheck() {
   );
 }
 
+function ZoomMobilityWaitlist() {
+  const [email, setEmail] = React.useState('');
+  const [preferredTime, setPreferredTime] = React.useState('');
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [isSubmitted, setIsSubmitted] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState('');
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setIsSubmitting(true);
+    setErrorMessage('');
+
+    try {
+      const { error } = await supabase
+        .from('zoom_waitlist')
+        .insert({ email: email.trim(), preferred_time: preferredTime });
+
+      if (error) {
+        setErrorMessage(error.message);
+        return;
+      }
+
+      setIsSubmitted(true);
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : 'Unable to join the waitlist. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <section
+      aria-labelledby="zoom-mobility-waitlist-title"
+      className="w-full rounded-2xl border border-emerald-500/30 bg-slate-900/70 p-5 shadow-sm sm:p-6"
+    >
+      <span className="inline-flex rounded-full border border-emerald-400/30 bg-emerald-950/60 px-3 py-1 text-[10px] font-black tracking-wider text-emerald-200">
+        FREE EARLY ACCESS WAITLIST
+      </span>
+      <h2 id="zoom-mobility-waitlist-title" className="mt-3 text-lg font-black tracking-tight text-slate-100">
+        Live 30-Min Joint-Safe Mobility &amp; Yoga (Zoom)
+      </h2>
+      <p className="mt-2 text-sm leading-6 text-slate-300">
+        Gentle, knee-friendly small-group sessions led by a Certified RYT-200 Instructor. Join the free waitlist—we&apos;ll notify you once 8 spots fill.
+      </p>
+
+      {isSubmitted ? (
+        <p role="status" className="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-950/50 p-4 text-sm font-bold leading-6 text-emerald-100">
+          You&apos;re on the waitlist! We&apos;ll email you as soon as the first 8-spot batch opens.
+        </p>
+      ) : (
+        <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+          <div>
+            <label htmlFor="zoom-waitlist-email" className="sr-only">Email address</label>
+            <input
+              id="zoom-waitlist-email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder="Enter your email address"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              className="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
+            />
+          </div>
+          <div>
+            <label htmlFor="zoom-waitlist-time" className="sr-only">Preferred time zone or slot</label>
+            <select
+              id="zoom-waitlist-time"
+              required
+              value={preferredTime}
+              onChange={(event) => setPreferredTime(event.target.value)}
+              className="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
+            >
+              <option value="" disabled>Select your time zone / slot</option>
+              <option>US / Canada Morning (EST)</option>
+              <option>UK / Europe Evening (CET)</option>
+              <option>India Morning / Evening (IST)</option>
+            </select>
+          </div>
+          {errorMessage && (
+            <p role="alert" className="text-sm leading-5 text-rose-300">
+              Unable to join the waitlist: {errorMessage}
+            </p>
+          )}
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="w-full rounded-full bg-emerald-500 px-5 py-3.5 text-sm font-black text-slate-950 shadow transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200 disabled:cursor-wait disabled:opacity-70"
+          >
+            {isSubmitting ? 'Joining...' : 'Join Free Waitlist →'}
+          </button>
+        </form>
+      )}
+
+      <p className="mt-3 text-xs leading-5 text-slate-400">
+        General wellness &amp; gentle mobility guidance only, not medical therapy.
+      </p>
+    </section>
+  );
+}
+
 export const HomeSection: React.FC<HomeSectionProps> = ({ setActiveSection, activeBox, setActiveBox }) => {
   const [dietScanRequest, setDietScanRequest] = React.useState(0);
 
@@ -289,6 +391,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ setActiveSection, acti
   return (
     <div className="w-full max-w-2xl mx-auto px-4 py-8 flex flex-col gap-8 font-sans antialiased text-slate-100">
       <DailyPreventionCheck />
+      <ZoomMobilityWaitlist />
 
       {/* 1. PSYCHOLOGICAL SENIOR RELATION CARD */}
       <div className="w-full rounded-[2rem] border border-slate-800/80 bg-slate-900/60 p-6 shadow-sm flex flex-col gap-4 relative min-h-fit pb-6 overflow-visible">
