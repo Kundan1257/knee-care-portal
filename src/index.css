@@ -2,24 +2,99 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #1e3a34;
-  --color-secondary: #f0fdf4;
+  --color-primary: #34d399;
+  --color-secondary: #04140e;
   --color-accent: #fbbf24;
-  --color-muted: #f8fafc;
-  --color-border: #e2e8f0;
+  --color-muted: #0d2e22;
+  --color-border: #1f513b;
+  --color-slate-50: #effcf5;
+  --color-slate-100: #d9f3e5;
+  --color-slate-200: #c1e3d0;
+  --color-slate-300: #a7cbb5;
+  --color-slate-400: #8eae9b;
+  --color-slate-500: #718e7d;
+  --color-slate-600: #54705f;
+  --color-slate-700: #315540;
+  --color-slate-800: #1b3d2c;
+  --color-slate-900: #0d2e22;
+  --color-slate-950: #051811;
+  --color-gray-400: #a7cbb5;
+  --color-gray-500: #8eae9b;
+  --color-gray-600: #718e7d;
+  --color-gray-700: #54705f;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
   min-height: 100%;
-  background-color: #4ade80;
-  color: #0f172a;
+  background: linear-gradient(to bottom right, #04140e, #09241a, #061c15);
+  color: #ecfdf5;
   font-family: var(--font-sans);
 }
 
 .app-canvas {
-  background: linear-gradient(135deg, #22c55e 0%, #4ade80 100%);
+  background: linear-gradient(to bottom right, #04140e, #09241a, #061c15);
+  color: #ecfdf5;
+}
+
+.app-canvas :is(h1, h2, h3, h4) {
+  text-shadow: 0 2px 0 #022c22, 0 5px 14px rgb(0 0 0 / 65%);
+}
+
+.app-canvas [class~="text-primary/40"] {
+  color: #a7f3d0;
+}
+
+.app-canvas :is([class~="bg-white"], [class*="bg-slate-900"]) {
+  background-color: rgb(13 46 34 / 85%);
+  border-color: rgb(52 211 153 / 25%);
+  box-shadow: 0 14px 34px rgb(0 0 0 / 55%), inset 0 1px 0 rgb(255 255 255 / 12%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.app-canvas :is(button, a)[class~="bg-emerald-500"],
+.app-canvas :is(button, a)[class~="bg-primary"] {
+  background-image: linear-gradient(to bottom, #34d399, #059669);
+  color: #04140e;
+  box-shadow: 0 4px 0 #065f46, 0 8px 18px rgb(16 185 129 / 35%);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.app-canvas :is(button, a)[class~="bg-emerald-500"]:active,
+.app-canvas :is(button, a)[class~="bg-primary"]:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #065f46;
+}
+
+.app-canvas button[aria-pressed="true"] {
+  background-image: linear-gradient(to bottom, #34d399, #059669);
+  color: #04140e;
+  box-shadow: 0 4px 0 #065f46, 0 8px 18px rgb(16 185 129 / 35%);
+}
+
+.app-canvas .wellness-cta {
+  background-image: linear-gradient(to bottom, #34d399, #059669);
+  color: #04140e;
+  font-weight: 700;
+  box-shadow: 0 4px 0 #065f46, 0 8px 18px rgb(16 185 129 / 35%);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+}
+
+.app-canvas .wellness-cta:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #065f46;
+}
+
+.app-canvas :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background-color: #051811;
+  border-color: rgb(16 185 129 / 35%);
+  color: #fff;
+}
+
+.app-canvas :is(input, textarea)::placeholder {
+  color: #8eae9b;
 }
 
 .custom-scrollbar::-webkit-scrollbar {

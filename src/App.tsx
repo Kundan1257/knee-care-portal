@@ -369,10 +369,10 @@ export const Section: React.FC<{ title: string; children: React.ReactNode; subti
 export const Card: React.FC<{ children: React.ReactNode; className?: string }> = React.memo(({ children, className }) => (
   <motion.div 
     layout
-    whileHover={{ y: -6, boxShadow: "0 25px 60px -15px rgba(0,0,0,0.12)" }}
+    whileHover={{ y: -6, boxShadow: "0 25px 60px -15px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.14)" }}
     transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
     className={cn(
-      "bg-white p-12 md:p-16 rounded-[3.5rem] border border-white/40 shadow-[0_10px_50px_rgb(0,0,0,0.02)] transition-all duration-700", 
+      "bg-[#0d2e22]/85 p-12 md:p-16 rounded-[3.5rem] border border-emerald-400/25 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md transition-all duration-700",
       className
     )}
   >

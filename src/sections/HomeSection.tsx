@@ -33,9 +33,9 @@ function PreventativeStabilityProtocol({
         };
 
   return (
-    <section className="mt-6 max-w-md mx-auto rounded-2xl border border-slate-800/80 bg-slate-900/60 p-5 text-slate-100 shadow-sm sm:p-6">
+    <section className="mt-6 max-w-md mx-auto rounded-2xl border border-emerald-400/25 bg-[#0d2e22]/85 p-5 text-emerald-50 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md sm:p-6">
       <h2 className="text-base font-black text-slate-100 tracking-tight flex items-center gap-1.5">🛡️ Active Preventative Protocol</h2>
-      <p className="mt-2 text-xs leading-5 text-slate-300 font-medium">
+      <p className="mt-2 text-xs leading-5 text-emerald-100/85 font-medium">
         The Power of Joint Compression: Utilizing a supportive knee brace or wrap during active routines is a common worldwide lifestyle habit to retain natural body heat, support local ligaments, and maintain structural comfort during your normal daily routine works.
       </p>
       <div role="status" className={`mt-4 rounded-xl border p-4 text-xs leading-5 font-bold ${zone.style}`}>{zone.message}</div>
@@ -69,7 +69,7 @@ function KineticAlignmentModule() {
           id="structural-layer"
           value={structuralLayer}
           onChange={(event) => setStructuralLayer(event.target.value)}
-          className="w-full rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300"
+          className="w-full rounded-lg border border-emerald-500/35 bg-[#051811] px-3 py-2 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
         >
           <option>Patellar Tracking Wrap</option>
           <option>Hinged Unloader Brace</option>
@@ -103,7 +103,7 @@ function KineticAlignmentModule() {
           onChange={(event) => setActivityLoad(Number(event.target.value))}
           className="mt-3 w-full cursor-pointer accent-cyan-400"
         />
-        <div className="flex justify-between gap-4 text-xs font-semibold text-slate-200">
+        <div className="flex justify-between gap-4 text-xs font-semibold text-emerald-100/85">
           <span>Low Friction (Walking)</span>
           <span>High Impact (Sporting)</span>
         </div>
@@ -158,12 +158,12 @@ function DailyPreventionCheck() {
   return (
     <section
       aria-labelledby="daily-prevention-check-title"
-      className="w-full rounded-2xl border border-emerald-500/30 bg-slate-900/70 p-5 shadow-sm sm:p-6"
+      className="w-full rounded-2xl border border-emerald-400/25 bg-[#0d2e22]/85 p-5 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md sm:p-6"
     >
       <h2 id="daily-prevention-check-title" className="text-xl font-black tracking-tight text-slate-100">
         20-Second Daily Knee Prevention Check
       </h2>
-      <p className="mt-2 text-sm leading-6 font-medium text-slate-300">
+      <p className="mt-2 text-sm leading-6 font-medium text-emerald-100/85">
         Select what fits you best today for an instant, non-medical prevention plan:
       </p>
 
@@ -192,12 +192,12 @@ function DailyPreventionCheck() {
       {selectedCheck && (
         <div
           aria-live="polite"
-          className="mt-5 rounded-xl border border-slate-700 bg-slate-950/60 p-4 sm:p-5"
+          className="mt-5 rounded-xl border border-emerald-400/25 bg-[#051811]/80 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md sm:p-5"
         >
           <h3 className="text-base font-extrabold text-slate-100">Your everyday checklist</h3>
           <ol className="mt-3 space-y-3">
             {selectedCheck.checklist.map((item) => (
-              <li key={item.title} className="text-sm leading-5 text-slate-300">
+              <li key={item.title} className="text-sm leading-5 text-emerald-100/85">
                 <span className="font-bold text-emerald-200">{item.title}: </span>
                 {item.detail}
               </li>
@@ -209,7 +209,7 @@ function DailyPreventionCheck() {
           <div className="mt-5 flex flex-col gap-3">
             <Link
               to="/help"
-              className="w-full rounded-full bg-emerald-500 px-5 py-3.5 text-center text-sm font-black text-slate-950 shadow transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200 active:scale-[0.98]"
+              className="wellness-cta w-full rounded-full border border-emerald-300/50 bg-gradient-to-b from-emerald-400 to-emerald-600 px-5 py-3.5 text-center text-sm font-black text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200 active:translate-y-[2px] active:shadow-[0_2px_0_#065f46]"
             >
               Ask Our Free AI Knee Prevention Coach →
             </Link>
@@ -259,7 +259,7 @@ function ZoomMobilityWaitlist() {
   return (
     <section
       aria-labelledby="zoom-mobility-waitlist-title"
-      className="w-full rounded-2xl border border-emerald-500/30 bg-slate-900/70 p-5 shadow-sm sm:p-6"
+      className="w-full rounded-2xl border border-emerald-400/25 bg-[#0d2e22]/85 p-5 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md sm:p-6"
     >
       <span className="inline-flex rounded-full border border-emerald-400/30 bg-emerald-950/60 px-3 py-1 text-[10px] font-black tracking-wider text-emerald-200">
         FREE EARLY ACCESS WAITLIST
@@ -287,7 +287,7 @@ function ZoomMobilityWaitlist() {
               placeholder="Enter your email address"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
+              className="w-full rounded-xl border border-emerald-500/35 bg-[#051811] px-4 py-3 text-sm text-white placeholder:text-emerald-100/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
             />
           </div>
           <div>
@@ -297,7 +297,7 @@ function ZoomMobilityWaitlist() {
               required
               value={preferredTime}
               onChange={(event) => setPreferredTime(event.target.value)}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-3 text-sm text-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
+              className="w-full rounded-xl border border-emerald-500/35 bg-[#051811] px-4 py-3 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
             >
               <option value="" disabled>Select your time zone / slot</option>
               <option>US / Canada Morning (EST)</option>
@@ -313,7 +313,7 @@ function ZoomMobilityWaitlist() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-full bg-emerald-500 px-5 py-3.5 text-sm font-black text-slate-950 shadow transition hover:bg-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200 disabled:cursor-wait disabled:opacity-70"
+            className="wellness-cta w-full rounded-full border border-emerald-300/50 bg-gradient-to-b from-emerald-400 to-emerald-600 px-5 py-3.5 text-sm font-black text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200 active:translate-y-[2px] active:shadow-[0_2px_0_#065f46] disabled:cursor-wait disabled:opacity-70"
           >
             {isSubmitting ? 'Joining...' : 'Join Free Waitlist →'}
           </button>
@@ -394,12 +394,12 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ setActiveSection, acti
       <ZoomMobilityWaitlist />
 
       {/* 1. PSYCHOLOGICAL SENIOR RELATION CARD */}
-      <div className="w-full rounded-[2rem] border border-slate-800/80 bg-slate-900/60 p-6 shadow-sm flex flex-col gap-4 relative min-h-fit pb-6 overflow-visible">
+      <div className="w-full rounded-[2rem] border border-emerald-400/25 bg-[#0d2e22]/85 p-6 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md flex flex-col gap-4 relative min-h-fit pb-6 overflow-visible">
         <div>
           <h3 className="text-xl font-black text-slate-100 tracking-tight leading-snug">
             Daily Knee Relief &amp; Joint Protection Made Simple
           </h3>
-          <p className="text-sm text-slate-300 font-semibold mt-1">
+          <p className="text-sm text-emerald-100/85 font-semibold mt-1">
             Check if your meals fight joint inflammation, track daily knee comfort, and get guided knee-sleeve routines for sports or daily mobility.
           </p>
         </div>
@@ -412,7 +412,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ setActiveSection, acti
               setActiveBox?.('diet');
               setDietScanRequest((request) => request + 1);
             }}
-            className="w-full rounded-full bg-emerald-500 px-5 py-4 text-center text-sm font-black text-slate-950 shadow transition hover:bg-emerald-400 active:scale-[0.98]"
+            className="wellness-cta w-full rounded-full border border-emerald-300/50 bg-gradient-to-b from-emerald-400 to-emerald-600 px-5 py-4 text-center text-sm font-black text-slate-950 active:translate-y-[2px] active:shadow-[0_2px_0_#065f46]"
           >
             Try Free Anti-Inflammatory Diet Scanner
           </Link>
@@ -469,7 +469,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ setActiveSection, acti
       </div>
 
       {/* 2. STABILITY BREAKTHROUGH CARD */}
-      <div className="w-full overflow-hidden rounded-[2.5rem] bg-gradient-to-b from-[#06301e] to-[#041d13] p-8 text-white shadow-xl flex flex-col items-start">
+      <div className="w-full overflow-hidden rounded-[2.5rem] border border-emerald-400/25 bg-gradient-to-br from-[#0d2e22]/95 via-[#09241a] to-[#061c15] p-8 text-emerald-50 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md flex flex-col items-start">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-1.5 text-xs font-bold tracking-wider text-yellow-400 uppercase">
           <span>★</span> STABILITY BREAKTHROUGH
         </div>
@@ -493,7 +493,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ setActiveSection, acti
               e.stopPropagation();
               handleNavigation('ex');
             }}
-            className="w-full rounded-full border border-slate-700 bg-slate-900/60 py-4 text-center text-sm md:text-base font-black text-slate-100 shadow transition hover:bg-slate-800 active:scale-[0.98] cursor-pointer block relative z-50 pointer-events-auto"
+            className="wellness-cta w-full rounded-full border border-emerald-300/50 bg-gradient-to-b from-emerald-400 to-emerald-600 py-4 text-center text-sm md:text-base font-black text-slate-950 active:translate-y-[2px] active:shadow-[0_2px_0_#065f46] cursor-pointer block relative z-50 pointer-events-auto"
           >
             Explore Movement Guides
           </button>
@@ -504,7 +504,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ setActiveSection, acti
               e.stopPropagation();
               handleNavigation('about');
             }}
-            className="w-full rounded-full border border-gray-600 bg-white/5 py-4 text-center text-sm md:text-base font-bold text-white transition hover:bg-white/10 active:scale-[0.98] cursor-pointer block relative z-50 pointer-events-auto"
+            className="w-full rounded-full border border-emerald-400/40 bg-emerald-950/40 py-4 text-center text-sm md:text-base font-bold text-emerald-50 transition hover:bg-emerald-900/60 active:scale-[0.98] cursor-pointer block relative z-50 pointer-events-auto"
           >
             Learn More
           </button>
@@ -518,15 +518,15 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ setActiveSection, acti
 
       {/* 3. DUAL BENEFIT GRID */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 w-full">
-        <div className="p-6 rounded-2xl border border-slate-800/80 bg-slate-900/60 shadow-sm flex flex-col items-start gap-2.5">
+        <div className="p-6 rounded-2xl border border-emerald-400/25 bg-[#0d2e22]/85 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md flex flex-col items-start gap-2.5">
           <span className="text-3xl">🛡️</span>
           <h4 className="font-extrabold text-base text-slate-100">Stability & Confidence</h4>
-          <p className="text-sm text-slate-300 leading-relaxed font-medium">Dynamic protection designed to reinforce joints.</p>
+          <p className="text-sm text-emerald-100/85 leading-relaxed font-medium">Dynamic protection designed to reinforce joints.</p>
         </div>
-        <div className="p-6 rounded-2xl border border-slate-800/80 bg-slate-900/60 shadow-sm flex flex-col items-start gap-2.5">
+        <div className="p-6 rounded-2xl border border-emerald-400/25 bg-[#0d2e22]/85 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md flex flex-col items-start gap-2.5">
           <span className="text-3xl">⚡</span>
           <h4 className="font-extrabold text-base text-slate-100">Natural Support</h4>
-          <p className="text-sm text-slate-300 leading-relaxed font-medium">Targeted pathways that minimize direct joint loading friction.</p>
+          <p className="text-sm text-emerald-100/85 leading-relaxed font-medium">Targeted pathways that minimize direct joint loading friction.</p>
         </div>
       </div>
 
