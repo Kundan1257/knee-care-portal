@@ -1,12 +1,23 @@
 {
   "rewrites": [
     {
-      "source": "/(manifest.json|sw.js|icon-192.png|icon-512.png|google1400faf087d2ff4c.html)",
+      "source": "/(manifest.json|sw.js|icon-192.png|icon-512.png|google1400faf087d2ff4c.html|sitemap.xml|robots.txt)",
       "destination": "/$1"
     },
     {
       "source": "/(.*)",
       "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml"
+        }
+      ]
     }
   ]
 }
