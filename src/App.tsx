@@ -93,6 +93,7 @@ import HomeSection from './sections/HomeSection';
 import ExerciseSection from './sections/ExerciseSection';
 import DietSection from './sections/DietSection';
 import HelpSection from './sections/HelpSection';
+import GuidesSection from './sections/GuidesSection';
 import PaymentPage from './sections/paymentService';
 import Header from './components/Header';
 import BackToDashboard from './components/BackToDashboard';
@@ -914,6 +915,8 @@ function AppContent({
               <Route path="/diet" element={<DietSection />} />
               <Route path="/tracker" element={<TrackerSection />} />
               <Route path="/help" element={<div id="ex"><HelpSection setActiveBox={setActiveBox} /></div>} />
+              <Route path="/guides" element={<GuidesSection />} />
+              <Route path="/guides/:slug" element={<GuidesSection />} />
              
               <Route path="/checkout" element={<PaymentPage onBackHome={() => setActiveBox(null)} />} />
               <Route path="/about" element={<AboutPage setActiveBox={setActiveBox} />} />

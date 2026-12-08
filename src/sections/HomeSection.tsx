@@ -538,6 +538,18 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ setActiveSection, acti
         </p>
       </div>
 
+      <section aria-labelledby="prevention-guides-heading" className="mt-2 rounded-2xl border border-emerald-400/20 bg-[#0d2e22]/60 p-5 text-left">
+        <h2 id="prevention-guides-heading" className="text-base font-extrabold text-emerald-100">Free Knee Prevention Guides</h2>
+        <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+          <li><Link className="text-emerald-200 underline decoration-emerald-400/40 underline-offset-4 hover:text-emerald-100" to="/guides">Browse all knee prevention guides</Link></li>
+          <li><Link className="text-emerald-200 underline decoration-emerald-400/40 underline-offset-4 hover:text-emerald-100" to="/guides/knee-sleeve-hours">How many hours to wear a knee sleeve?</Link></li>
+          <li><Link className="text-emerald-200 underline decoration-emerald-400/40 underline-offset-4 hover:text-emerald-100" to="/guides/knee-sleeve-fit-test">How tight should a knee sleeve be?</Link></li>
+          <li><Link className="text-emerald-200 underline decoration-emerald-400/40 underline-offset-4 hover:text-emerald-100" to="/guides/stiff-knees-morning">A bedside warm-up for stiff knees</Link></li>
+          <li><Link className="text-emerald-200 underline decoration-emerald-400/40 underline-offset-4 hover:text-emerald-100" to="/guides/chair-stand-knee-pain">Stand up from a chair more comfortably</Link></li>
+          <li><Link className="text-emerald-200 underline decoration-emerald-400/40 underline-offset-4 hover:text-emerald-100" to="/guides/night-knee-wrap">Knee sleeve or wrap for sleeping?</Link></li>
+        </ul>
+      </section>
+
       {/* 7. PERFECT COMPACT FOOTER */}
       {/*
       <footer className="w-full mt-10 pt-6 border-t border-gray-200 flex flex-col items-center gap-5 text-center text-sm font-medium text-gray-400">
