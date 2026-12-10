@@ -1,5 +1,4 @@
 import { TrackerSection } from "./sections/TrackerSection.tsx";
-import { Analytics } from '@vercel/analytics/react';
 /**
  * @license
  * SPDX-License-Identifier: Apache-2.0
@@ -952,7 +951,6 @@ export default function App() {
     <ErrorBoundary>
       <AuthProvider>
         <AppContent activeBox={activeBox} setActiveBox={setActiveBox} />
-        <Analytics />
       </AuthProvider>
     </ErrorBoundary>
   );
