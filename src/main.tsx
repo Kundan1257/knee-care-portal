@@ -9,6 +9,7 @@ Sentry.init({
   dsn: "https://9184e40038cce3e355ad2a86cc56f8ea@o4511431832174592.ingest.us.sentry.io/4511772065202176",
   environment: "production",
   sendDefaultPii: false, // STRICT SECURITY: Completely blocks tracking user IP addresses or browser cookies
+  tracePropagationTargets: [],
   beforeSend(event) {
     if (event.user) {
       delete event.user.email;

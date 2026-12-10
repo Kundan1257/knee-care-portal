@@ -1,0 +1,13 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/keep-alive",
+      "mountPath": "/api",
+      "method": "",
+      "module": [
+        "api/keep-alive.js:onRequest"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}
