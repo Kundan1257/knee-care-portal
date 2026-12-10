@@ -975,7 +975,7 @@ async function onRequest({ request, env: env2 }) {
 }
 __name(onRequest, "onRequest");
 
-// ../.wrangler/tmp/pages-CmxqhW/functionsRoutes-0.501777478935805.mjs
+// ../.wrangler/tmp/pages-ywELbZ/functionsRoutes-0.3565954853091814.mjs
 var routes = [
   {
     routePath: "/api/keep-alive",

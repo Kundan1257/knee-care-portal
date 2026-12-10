@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { saveKneeLog } from '../services/logservice.js';
+import { Interactive3DCard } from '../components/Interactive3DCard.js';
 
 // 🛡️ Safe, Non-Prescriptive Component for Joint Compression Philosophy
 interface ProtocolProps {
@@ -46,6 +47,7 @@ export const TrackerSection: React.FC = () => {
   const [stiffness, setStiffness] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [saved, setSaved] = useState<boolean>(false);
+  const loadIndex = Math.min(100, painScore * 10 + (stiffness ? 8 : 0));
 
   const getPainColor = (score: number) => {
     if (score <= 3) return 'from-blue-400 to-emerald-400 text-emerald-600';
@@ -77,22 +79,47 @@ export const TrackerSection: React.FC = () => {
         <h2 className="text-xl font-black text-gray-900 tracking-tight">Knee Privacy Tracker</h2>
       </div>
 
-      <div className="mb-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
-        <div className="flex justify-between items-center mb-2">
-          <label className="text-sm font-bold text-gray-700">Daily Pain Spectrum</label>
-          <span className={`text-lg font-black px-2.5 py-0.5 rounded-full bg-white shadow-sm border border-slate-100 ${getPainColor(painScore)}`}>
-            Level {painScore}
-          </span>
+      <Interactive3DCard className="mb-6 rounded-xl border border-emerald-500/25 bg-[#0A2218] p-4">
+        <div>
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.16em] text-emerald-200">Daily Knee Load Index</p>
+              <label className="mt-1 block text-sm font-bold text-gray-100">Daily Pain Spectrum</label>
+            </div>
+            <div className="scanner-pulse shrink-0 rounded-full">
+              <svg viewBox="0 0 100 100" className="size-[4.5rem]" role="img" aria-label={`Daily Knee Load Index: ${loadIndex} out of 100`}>
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgb(52 211 153 / 16%)" strokeWidth="7" />
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="42"
+                  fill="none"
+                  stroke="#34d399"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                  strokeDasharray="264"
+                  strokeDashoffset={264 - (264 * loadIndex) / 100}
+                  transform="rotate(-90 50 50)"
+                />
+                <text x="50" y="55" textAnchor="middle" fill="#fef3c7" fontSize="22" fontWeight="800">{loadIndex}</text>
+              </svg>
+            </div>
+          </div>
+          <div className="mb-2 flex justify-end">
+            <span className={`text-lg font-black px-2.5 py-0.5 rounded-full bg-[#0F2E22] shadow-sm border border-emerald-500/20 ${getPainColor(painScore)}`}>
+              Level {painScore}
+            </span>
+          </div>
+          <input
+            type="range"
+            min="0"
+            max="10"
+            value={painScore}
+            onChange={(e) => setPainScore(parseInt(e.target.value))}
+            className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+          />
         </div>
-        <input 
-          type="range" 
-          min="0" 
-          max="10" 
-          value={painScore}
-          onChange={(e) => setPainScore(parseInt(e.target.value))}
-          className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
-        />
-      </div>
+      </Interactive3DCard>
 
       <div className="mb-6">
         <label className="text-sm font-bold text-gray-700 block mb-2">Joint Indicators</label>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { DietaryDefenseModule, ThermalInfusionsModule } from './DietSection.js';
 import { ExerciseLifestyleModule, RelaxationLifestyleModule } from './ExerciseSection.js';
 import { supabase } from '../lib/supabaseClient.js';
+import { Interactive3DCard } from '../components/Interactive3DCard.js';
 
 interface PreventativeStabilityProtocolProps {
   movementIntensityScore: number;
@@ -156,73 +157,138 @@ function DailyPreventionCheck() {
   const selectedCheck = dailyPreventionChecks.find((check) => check.id === selectedId);
 
   return (
-    <section
-      aria-labelledby="daily-prevention-check-title"
-      className="w-full rounded-2xl border border-emerald-400/25 bg-[#0d2e22]/85 p-5 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md sm:p-6"
-    >
-      <h2 id="daily-prevention-check-title" className="text-xl font-black tracking-tight text-slate-100">
-        20-Second Daily Knee Prevention Check
-      </h2>
-      <p className="mt-2 text-sm leading-6 font-medium text-emerald-100/85">
-        Select what fits you best today for an instant, non-medical prevention plan:
-      </p>
-
-      <div className="mt-4 flex flex-wrap gap-2.5">
-        {dailyPreventionChecks.map((check) => {
-          const isSelected = selectedId === check.id;
-
-          return (
-            <button
-              key={check.id}
-              type="button"
-              aria-pressed={isSelected}
-              onClick={() => setSelectedId(check.id)}
-              className={`rounded-full border px-4 py-2.5 text-left text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300 ${
-                isSelected
-                  ? 'border-emerald-400 bg-emerald-500 text-slate-950'
-                  : 'border-slate-700 bg-slate-800/80 text-slate-100 hover:border-emerald-400/70 hover:bg-slate-800'
-              }`}
-            >
-              {check.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {selectedCheck && (
-        <div
-          aria-live="polite"
-          className="mt-5 rounded-xl border border-emerald-400/25 bg-[#051811]/80 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md sm:p-5"
-        >
-          <h3 className="text-base font-extrabold text-slate-100">Your everyday checklist</h3>
-          <ol className="mt-3 space-y-3">
-            {selectedCheck.checklist.map((item) => (
-              <li key={item.title} className="text-sm leading-5 text-emerald-100/85">
-                <span className="font-bold text-emerald-200">{item.title}: </span>
-                {item.detail}
-              </li>
-            ))}
-          </ol>
-          <p className="mt-4 text-xs leading-5 text-slate-400">
-            This is general wellness information, not medical advice or a diagnosis. Stop any activity that causes discomfort and consult a qualified health professional with concerns.
-          </p>
-          <div className="mt-5 flex flex-col gap-3">
-            <Link
-              to="/help"
-              className="wellness-cta w-full rounded-full border border-emerald-300/50 bg-gradient-to-b from-emerald-400 to-emerald-600 px-5 py-3.5 text-center text-sm font-black text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200 active:translate-y-[2px] active:shadow-[0_2px_0_#065f46]"
-            >
-              Ask Our Free AI Knee Prevention Coach →
-            </Link>
-            <Link
-              to="/diet"
-              className="w-full rounded-full border border-emerald-400/50 bg-emerald-950/40 px-5 py-3 text-center text-sm font-bold text-emerald-100 transition hover:bg-emerald-900/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200 active:scale-[0.98]"
-            >
-              Scan a Food or Drink →
-            </Link>
+    <Interactive3DCard className="w-full rounded-2xl border border-emerald-400/25 bg-[#0F2E22]/90 p-5 text-slate-100 sm:p-6">
+      <section aria-labelledby="daily-prevention-check-title">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h2 id="daily-prevention-check-title" className="text-xl font-black tracking-tight text-slate-100">
+              20-Second Daily Knee Prevention Check
+            </h2>
+            <p className="mt-2 text-sm leading-6 font-medium text-emerald-100/85">
+              Select what fits you best today for an instant, non-medical prevention plan:
+            </p>
+          </div>
+          <div className="scanner-pulse shrink-0 rounded-full">
+            <svg viewBox="0 0 100 100" className="size-16 sm:size-20" role="img" aria-label="Daily Knee Load Index: 72 out of 100">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="rgb(52 211 153 / 16%)" strokeWidth="7" />
+              <circle
+                cx="50"
+                cy="50"
+                r="42"
+                fill="none"
+                stroke="#34d399"
+                strokeWidth="7"
+                strokeLinecap="round"
+                strokeDasharray="264"
+                strokeDashoffset="74"
+                transform="rotate(-90 50 50)"
+              />
+              <text x="50" y="47" textAnchor="middle" fill="#fef3c7" fontSize="19" fontWeight="800">72</text>
+              <text x="50" y="62" textAnchor="middle" fill="#a7f3d0" fontSize="8" fontWeight="700">LOAD INDEX</text>
+            </svg>
           </div>
         </div>
-      )}
-    </section>
+
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          {dailyPreventionChecks.map((check) => {
+            const isSelected = selectedId === check.id;
+
+            return (
+              <button
+                key={check.id}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setSelectedId(check.id)}
+                className={`rounded-full border px-4 py-2.5 text-left text-sm font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300 ${
+                  isSelected
+                    ? 'border-emerald-400 bg-emerald-500 text-slate-950'
+                    : 'border-slate-700 bg-slate-800/80 text-slate-100 hover:border-emerald-400/70 hover:bg-slate-800'
+                }`}
+              >
+                {check.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {selectedCheck && (
+          <div
+            aria-live="polite"
+            className="mt-5 rounded-xl border border-emerald-400/25 bg-[#051811]/80 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-md sm:p-5"
+          >
+            <h3 className="text-base font-extrabold text-slate-100">Your everyday checklist</h3>
+            <ol className="mt-3 space-y-3">
+              {selectedCheck.checklist.map((item) => (
+                <li key={item.title} className="text-sm leading-5 text-emerald-100/85">
+                  <span className="font-bold text-emerald-200">{item.title}: </span>
+                  {item.detail}
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-xs leading-5 text-slate-400">
+              This is general wellness information, not medical advice or a diagnosis. Stop any activity that causes discomfort and consult a qualified health professional with concerns.
+            </p>
+            <div className="mt-5 flex flex-col gap-3">
+              <Link
+                to="/help"
+                className="wellness-cta w-full rounded-full border border-emerald-300/50 bg-gradient-to-b from-emerald-400 to-emerald-600 px-5 py-3.5 text-center text-sm font-black text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200 active:translate-y-[2px] active:shadow-[0_2px_0_#065f46]"
+              >
+                Ask Our Free AI Knee Prevention Coach →
+              </Link>
+              <Link
+                to="/diet"
+                className="w-full rounded-full border border-emerald-400/50 bg-emerald-950/40 px-5 py-3 text-center text-sm font-bold text-emerald-100 transition hover:bg-emerald-900/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200 active:scale-[0.98]"
+              >
+                Scan a Food or Drink →
+              </Link>
+            </div>
+          </div>
+        )}
+      </section>
+    </Interactive3DCard>
+  );
+}
+
+function FoodScannerPreviewCard() {
+  return (
+    <Interactive3DCard className="w-full rounded-2xl border border-emerald-400/30 bg-[#0A2218] p-5 text-slate-100 sm:p-6">
+      <section aria-labelledby="food-scanner-preview-title">
+        <div className="flex items-center justify-between gap-3">
+          <span className="rounded-full border border-emerald-400/30 bg-emerald-950/70 px-3 py-1 text-[10px] font-black tracking-[0.16em] text-emerald-200">
+            AI FOOD &amp; JOINT-INFLAMMATION SCANNER
+          </span>
+          <span className="text-xs font-bold text-amber-200">LIVE PREVIEW</span>
+        </div>
+        <h2 id="food-scanner-preview-title" className="mt-3 text-xl font-black tracking-tight text-slate-100">
+          Scan what&apos;s on your plate
+        </h2>
+        <p className="mt-1 text-sm leading-6 text-emerald-100/80">
+          Get a quick, food-based inflammation insight with your camera.
+        </p>
+
+        <Link to="/diet" className="mt-4 block focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">
+          <div className="relative flex aspect-[2/1] items-center justify-center overflow-hidden rounded-xl border border-emerald-400/20 bg-gradient-to-br from-[#0F2E22] to-[#051811]">
+            <div className="absolute inset-0 opacity-40" aria-hidden="true">
+              <svg viewBox="0 0 400 180" className="h-full w-full">
+                <ellipse cx="200" cy="92" rx="93" ry="66" fill="#d8c49a" fillOpacity=".13" stroke="#fef3c7" strokeOpacity=".48" strokeWidth="3" />
+                <ellipse cx="200" cy="92" rx="73" ry="48" fill="#0a2218" stroke="#6ee7b7" strokeOpacity=".4" strokeWidth="2" />
+                <circle cx="172" cy="83" r="20" fill="#34d399" fillOpacity=".7" />
+                <circle cx="214" cy="72" r="15" fill="#fbbf24" fillOpacity=".75" />
+                <circle cx="228" cy="105" r="18" fill="#fb923c" fillOpacity=".72" />
+                <path d="M155 108c22-18 42 17 61-2s31-13 42 2" fill="none" stroke="#a7f3d0" strokeOpacity=".8" strokeWidth="5" strokeLinecap="round" />
+              </svg>
+            </div>
+            <div className="scan-beam" aria-hidden="true" />
+            <span className="absolute right-3 top-3 rounded-xl border border-white/25 bg-[#0A2218]/75 px-3 py-2 text-xs font-black text-amber-100 shadow-lg backdrop-blur-md">
+              Joint-Safe Score: 92/100
+            </span>
+            <span className="relative z-[1] mt-12 rounded-full border border-emerald-200/30 bg-[#0A2218]/75 px-4 py-2 text-xs font-black text-emerald-100 backdrop-blur-sm">
+              Open food scanner →
+            </span>
+          </div>
+        </Link>
+      </section>
+    </Interactive3DCard>
   );
 }
 
@@ -257,73 +323,76 @@ function ZoomMobilityWaitlist() {
   };
 
   return (
-    <section
-      aria-labelledby="zoom-mobility-waitlist-title"
-      className="w-full rounded-2xl border border-emerald-400/25 bg-[#0d2e22]/85 p-5 shadow-[0_14px_34px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md sm:p-6"
-    >
-      <span className="inline-flex rounded-full border border-emerald-400/30 bg-emerald-950/60 px-3 py-1 text-[10px] font-black tracking-wider text-emerald-200">
-        FREE EARLY ACCESS WAITLIST
-      </span>
-      <h2 id="zoom-mobility-waitlist-title" className="mt-3 text-lg font-black tracking-tight text-slate-100">
-        Live 30-Min Joint-Safe Mobility &amp; Yoga (Zoom)
-      </h2>
-      <p className="mt-2 text-sm leading-6 text-slate-300">
-        Gentle, knee-friendly small-group sessions led by a Certified RYT-200 Instructor. Join the free waitlist—we&apos;ll notify you once 8 spots fill.
-      </p>
-
-      {isSubmitted ? (
-        <p role="status" className="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-950/50 p-4 text-sm font-bold leading-6 text-emerald-100">
-          You&apos;re on the waitlist! We&apos;ll email you as soon as the first 8-spot batch opens.
+    <Interactive3DCard className="metallic-sheen w-full rounded-2xl border border-amber-400/40 bg-gradient-to-br from-[#0F2E22] via-[#0A2218] to-[#171d12] p-5 text-slate-100 sm:p-6">
+      <section aria-labelledby="zoom-mobility-waitlist-title">
+        <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/40 bg-amber-400/10 px-3 py-1 text-[10px] font-black tracking-wider text-amber-100">
+          <span className="size-2 rounded-full bg-emerald-400 shadow-[0_0_10px_3px_rgba(52,211,153,0.45)] animate-pulse" aria-hidden="true" />
+          FOUNDING 8-SEAT COHORT • LIMITED SPOTS
+        </span>
+        <h2 id="zoom-mobility-waitlist-title" className="mt-3 text-lg font-black tracking-tight text-slate-100">
+          Live 30-Min Joint-Safe Mobility &amp; Yoga (Zoom)
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-slate-300">
+          Gentle, knee-friendly small-group sessions led by a Certified RYT-200 Instructor. Join the free waitlist—we&apos;ll notify you once 8 spots fill.
         </p>
-      ) : (
-        <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-          <div>
-            <label htmlFor="zoom-waitlist-email" className="sr-only">Email address</label>
-            <input
-              id="zoom-waitlist-email"
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="Enter your email address"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className="w-full rounded-xl border border-emerald-500/35 bg-[#051811] px-4 py-3 text-sm text-white placeholder:text-emerald-100/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
-            />
-          </div>
-          <div>
-            <label htmlFor="zoom-waitlist-time" className="sr-only">Preferred time zone or slot</label>
-            <select
-              id="zoom-waitlist-time"
-              required
-              value={preferredTime}
-              onChange={(event) => setPreferredTime(event.target.value)}
-              className="w-full rounded-xl border border-emerald-500/35 bg-[#051811] px-4 py-3 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
-            >
-              <option value="" disabled>Select your time zone / slot</option>
-              <option>US / Canada Morning (EST)</option>
-              <option>UK / Europe Evening (CET)</option>
-              <option>India Morning / Evening (IST)</option>
-            </select>
-          </div>
-          {errorMessage && (
-            <p role="alert" className="text-sm leading-5 text-rose-300">
-              Unable to join the waitlist: {errorMessage}
-            </p>
-          )}
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="wellness-cta w-full rounded-full border border-emerald-300/50 bg-gradient-to-b from-emerald-400 to-emerald-600 px-5 py-3.5 text-sm font-black text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200 active:translate-y-[2px] active:shadow-[0_2px_0_#065f46] disabled:cursor-wait disabled:opacity-70"
-          >
-            {isSubmitting ? 'Joining...' : 'Join Free Waitlist →'}
-          </button>
-        </form>
-      )}
+        <p className="mt-3 inline-flex rounded-lg border border-amber-400/20 bg-amber-400/5 px-3 py-2 text-sm font-extrabold text-amber-100">
+          $149 <span className="ml-1 font-semibold text-amber-100/75">/ 4-week cohort</span>
+        </p>
 
-      <p className="mt-3 text-xs leading-5 text-slate-400">
-        General wellness &amp; gentle mobility guidance only, not medical therapy.
-      </p>
-    </section>
+        {isSubmitted ? (
+          <p role="status" className="mt-4 rounded-xl border border-emerald-400/30 bg-emerald-950/50 p-4 text-sm font-bold leading-6 text-emerald-100">
+            You&apos;re on the waitlist! We&apos;ll email you as soon as the first 8-spot batch opens.
+          </p>
+        ) : (
+          <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+            <div>
+              <label htmlFor="zoom-waitlist-email" className="sr-only">Email address</label>
+              <input
+                id="zoom-waitlist-email"
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="Enter your email address"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                className="w-full rounded-xl border border-emerald-500/35 bg-[#051811] px-4 py-3 text-sm text-white placeholder:text-emerald-100/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
+              />
+            </div>
+            <div>
+              <label htmlFor="zoom-waitlist-time" className="sr-only">Preferred time zone or slot</label>
+              <select
+                id="zoom-waitlist-time"
+                required
+                value={preferredTime}
+                onChange={(event) => setPreferredTime(event.target.value)}
+                className="w-full rounded-xl border border-emerald-500/35 bg-[#051811] px-4 py-3 text-sm text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
+              >
+                <option value="" disabled>Select your time zone / slot</option>
+                <option>US / Canada Morning (EST)</option>
+                <option>UK / Europe Evening (CET)</option>
+                <option>India Morning / Evening (IST)</option>
+              </select>
+            </div>
+            {errorMessage && (
+              <p role="alert" className="text-sm leading-5 text-rose-300">
+                Unable to join the waitlist: {errorMessage}
+              </p>
+            )}
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="wellness-cta w-full rounded-full border border-emerald-300/50 bg-gradient-to-b from-emerald-400 to-emerald-600 px-5 py-3.5 text-sm font-black text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-200 active:translate-y-[2px] active:shadow-[0_2px_0_#065f46] disabled:cursor-wait disabled:opacity-70"
+            >
+              {isSubmitting ? 'Joining...' : 'Join Free Waitlist →'}
+            </button>
+          </form>
+        )}
+
+        <p className="mt-3 text-xs leading-5 text-slate-400">
+          General wellness &amp; gentle mobility guidance only, not medical therapy.
+        </p>
+      </section>
+    </Interactive3DCard>
   );
 }
 
@@ -391,6 +460,7 @@ export const HomeSection: React.FC<HomeSectionProps> = ({ setActiveSection, acti
   return (
     <div className="w-full max-w-2xl mx-auto px-4 py-8 flex flex-col gap-8 font-sans antialiased text-slate-100">
       <DailyPreventionCheck />
+      <FoodScannerPreviewCard />
       <ZoomMobilityWaitlist />
 
       {/* 1. PSYCHOLOGICAL SENIOR RELATION CARD */}

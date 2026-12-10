@@ -262,6 +262,7 @@ export const DietaryDefenseModule: React.FC<DietaryDefenseModuleProps> = ({ scan
           />
           <canvas ref={canvasRef} className="hidden" aria-hidden="true" />
           <div className="absolute inset-0 z-[1] bg-slate-950/30" aria-hidden="true" />
+          <div className="scan-beam" aria-hidden="true" />
           <div className="absolute inset-5 z-10 rounded-lg border border-emerald-400/40 animate-pulse" aria-hidden="true">
             <div className="absolute inset-1/3 rounded-full border border-emerald-400/30" />
             <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-emerald-400/20" />
@@ -283,16 +284,29 @@ export const DietaryDefenseModule: React.FC<DietaryDefenseModuleProps> = ({ scan
           </button>
         </div>
       ) : (
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation();
-            startScanner();
-          }}
-          className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-medium rounded-xl transition duration-200 shadow-md shadow-emerald-900/20 text-center cursor-pointer"
-        >
-          📸 Scan Anti-Inflammatory Meal/Drink with Camera
-        </button>
+        <div className="relative mx-auto my-4 aspect-video w-full max-w-md overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-br from-[#0F2E22] to-[#051811]">
+          <svg viewBox="0 0 400 180" className="absolute inset-0 h-full w-full opacity-45" aria-hidden="true">
+            <ellipse cx="200" cy="92" rx="93" ry="66" fill="#d8c49a" fillOpacity=".13" stroke="#fef3c7" strokeOpacity=".48" strokeWidth="3" />
+            <ellipse cx="200" cy="92" rx="73" ry="48" fill="#0a2218" stroke="#6ee7b7" strokeOpacity=".4" strokeWidth="2" />
+            <circle cx="172" cy="83" r="20" fill="#34d399" fillOpacity=".7" />
+            <circle cx="214" cy="72" r="15" fill="#fbbf24" fillOpacity=".75" />
+            <circle cx="228" cy="105" r="18" fill="#fb923c" fillOpacity=".72" />
+            <path d="M155 108c22-18 42 17 61-2s31-13 42 2" fill="none" stroke="#a7f3d0" strokeOpacity=".8" strokeWidth="5" strokeLinecap="round" />
+          </svg>
+          <div className="scan-beam" aria-hidden="true" />
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              startScanner();
+            }}
+            className="absolute inset-0 z-[1] flex items-end justify-center bg-[#051811]/20 p-4 text-center text-sm font-bold text-white transition-colors hover:bg-[#051811]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300"
+          >
+            <span className="rounded-full border border-emerald-200/30 bg-[#0A2218]/85 px-4 py-2 backdrop-blur-sm">
+              📸 Scan Anti-Inflammatory Meal/Drink with Camera
+            </span>
+          </button>
+        </div>
       )}
       {isScanning && (
         <div className="flex justify-center">
