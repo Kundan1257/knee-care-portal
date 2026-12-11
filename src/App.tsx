@@ -188,6 +188,23 @@ const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => 
     const initAuth = async () => {
       let currentToken = localStorage.getItem('token');
       console.log("LOG: [Auth] Initializing auth state... 🔑");
+      const searchParams = new URLSearchParams(window.location.search);
+      const paymentSucceeded = searchParams.get('payment') === 'success'
+        || searchParams.has('razorpay_payment_id');
+
+      if (paymentSucceeded) {
+        localStorage.setItem('is_premium', 'true');
+        setUser((currentUser) => ({ ...currentUser, isPremium: true }));
+
+        Array.from(searchParams.keys()).forEach((param) => {
+          if (param === 'payment' || param.startsWith('razorpay_')) {
+            searchParams.delete(param);
+          }
+        });
+        const remainingParams = searchParams.toString();
+        const cleanUrl = `${window.location.pathname}${remainingParams ? `?${remainingParams}` : ''}${window.location.hash}`;
+        window.history.replaceState(window.history.state, '', cleanUrl);
+      }
       
       try {
         if (currentToken) {
@@ -233,6 +250,10 @@ const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => 
       } catch (e) {
         console.error("LOG ERROR: [Auth] Initialization flow failed:", e);
       } finally {
+        if (paymentSucceeded) {
+          localStorage.setItem('is_premium', 'true');
+          setUser((currentUser) => ({ ...currentUser, isPremium: true }));
+        }
         setIsLoading(false);
       }
     };

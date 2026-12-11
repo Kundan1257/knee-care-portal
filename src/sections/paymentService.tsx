@@ -13,7 +13,7 @@ interface RegionalUIConfig {
 // 2. Strict mapping based directly on your subscription price metrics screenshot
 // Secure frontend display data only — no payment link variables or API secret keys exist here
 const DISPLAY_REGISTRY: Record<string, RegionalUIConfig> = {
-  IN: { currencyCode: 'INR', currencySymbol: '₹', displayAmount: 99.00, badgeText: 'South Asia Local Gateway Active' },
+  IN: { currencyCode: 'INR', currencySymbol: '₹', displayAmount: 499.00, badgeText: 'South Asia Local Gateway Active' },
   US: { currencyCode: 'USD', currencySymbol: '$', displayAmount: 9.99,   badgeText: 'United States Local Gateway Active' },
   GB: { currencyCode: 'USD', currencySymbol: '$', displayAmount: 9.99,   badgeText: 'United Kingdom Local Gateway Active' },
   EU: { currencyCode: 'EUR', currencySymbol: '€', displayAmount: 9.99,   badgeText: 'Europe Local Gateway Active' },
@@ -41,7 +41,7 @@ export default function PaymentPage({ onBackHome }: PaymentPageProps) {
 
       // 🌐 MULTI-REGION EVALUATION ENGINE LOOP (PRIORITIZES ADDRESS BAR TESTING INJECTION)
       if (urlForcedRegion === "IN" || cleanLocale.includes('-IN') || cleanLocale.includes('HI')) {
-        setBilling((DISPLAY_REGISTRY as any).IN || DISPLAY_REGISTRY.DEFAULT); // Sets display text grid to ₹99 INR
+        setBilling((DISPLAY_REGISTRY as any).IN || DISPLAY_REGISTRY.DEFAULT); // Sets display text grid to ₹499 INR
       } else if (urlForcedRegion === "GB" || cleanLocale.includes('-GB')) {
         setBilling(DISPLAY_REGISTRY.GB); // Sets display text grid to $9.99 USD via GB profile
       } else if (urlForcedRegion === "EU" || cleanLocale.includes('DE') || cleanLocale.includes('FR') || cleanLocale.includes('IT') || cleanLocale.includes('ES')) {
@@ -77,7 +77,7 @@ export default function PaymentPage({ onBackHome }: PaymentPageProps) {
       const activeBaseUrl = pageLinkRegistry[billing.currencyCode || "USD"] || pageLinkRegistry.USD;
       
       let payloadAmount = 999;
-      if (billing.currencyCode === 'INR') payloadAmount = 9900;
+      if (billing.currencyCode === 'INR') payloadAmount = 49900;
       else if (billing.currencyCode === 'USD') payloadAmount = 999;
       else if (billing.currencyCode === 'EUR') payloadAmount = 999;
       else if (billing.currencyCode === 'GBP') payloadAmount = 999;
@@ -137,7 +137,7 @@ export default function PaymentPage({ onBackHome }: PaymentPageProps) {
           className="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-3 text-xs font-semibold text-gray-700 focus:outline-none focus:border-emerald-500 cursor-pointer shadow-sm transition-all"
         >
           <option value="USD">🇺🇸 United States (USD $9.99/mo)</option>
-          <option value="INR">🇮🇳 India (INR ₹99)</option>
+          <option value="INR">🇮🇳 India (INR ₹499)</option>
           <option value="EUR">🇪🇺 Eurozone (EUR €9.99/mo)</option>
           <option value="GBP">🇬🇧 United Kingdom (USD $9.99/mo)</option>
         </select>

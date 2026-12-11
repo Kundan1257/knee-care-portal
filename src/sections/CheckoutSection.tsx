@@ -73,7 +73,7 @@ export const CheckoutSection: React.FC = () => {
             onChange={(e) => setRegion(e.target.value as any)}
             className="w-full bg-zinc-800 border border-zinc-700 text-white px-4 py-3 rounded-xl focus:outline-none focus:border-zinc-500 transition-colors"
           >
-            <option value="SA">South Asia (₹99 INR)</option>
+            <option value="SA">South Asia (₹499 INR)</option>
             <option value="US">United States ($9.99/mo USD)</option>
             <option value="UK">United Kingdom ($9.99/mo USD)</option>
             <option value="EU">Europe (€9.99/mo EUR)</option>
